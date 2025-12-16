@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Webshow Scramble (Fan Game)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: Arial, sans-serif; background:#111; color:#eee; text-align:center; }
+    h1 { color:#ff4fd8; }
+    .btn { background:#4ff3ff; border:none; padding:10px 20px; margin:10px; cursor:pointer; border-radius:8px; }
+    .prop { display:inline-block; margin:8px; padding:10px; background:#222; border-radius:6px; cursor:pointer; }
+    .good { border:2px solid #4ff3ff; }
+    .bad { border:2px solid #ff4fd8; }
+  </style>
+</head>
+<body>
+  <h1>Webshow Scramble</h1>
+  <p>Collect the right props before time runs out!</p>
+  <div id="props"></div>
+  <p id="score">Score: 0</p>
+  <button class="btn" onclick="resetGame()">New Run</button>
+
+  <script>
+    const goodProps = ["Random Dancing Sign","Cue Cards","Studio Light Gel"];
+    const badProps = ["Banana Peel","Paint Bucket","Sock Puppet","Microwave","Skateboard","Pasta Pot"];
+    let score = 0;
+
+    function renderProps(){
+      const propsEl = document.getElementById("props");
+      propsEl.innerHTML = "";
+      [...goodProps,...badProps].sort(()=>Math.random()-0.5).forEach(p=>{
+        const div=document.createElement("div");
+        div.className="prop "+(goodProps.includes(p)?"good":"bad");
+        div.textContent=p;
+        div.onclick=()=>{ 
+          if(goodProps.includes(p)){ score+=100; } else { score-=50; }
+          document.getElementById("score").textContent="Score: "+score;
+          div.style.opacity=0.5;
+        };
+        propsEl.appendChild(div);
+      });
+    }
+
+    function resetGame(){ score=0; document.getElementById("score").textContent="Score: 0"; renderProps(); }
+    resetGame();
+  </script>
+</body>
+</html>
